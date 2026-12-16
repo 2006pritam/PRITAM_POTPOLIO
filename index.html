@@ -4,115 +4,70 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pritam Kumar Modak, software developer</title>
-<meta name="description" content="Portfolio of Pritam Kumar Modak, a software developer and web designer from Kalna, West Bengal.">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<meta name="description" content="Portfolio of Pritam Kumar Modak, a software developer from Kalna, West Bengal, as a desktop you can explore.">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Fira+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
-<canvas id="rain" aria-hidden="true"></canvas>
-<div id="boot" aria-hidden="true"><pre id="bootLog"></pre><p>press any key to skip</p></div>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+<symbol id="i-folder" viewBox="0 0 48 48"><path d="M4 12q0-4 4-4h11l5 5h16q4 0 4 4v2H4z" fill="#1f6fd1"/><rect x="4" y="16" width="40" height="25" rx="4" fill="#3b9bff"/></symbol>
+<symbol id="i-term" viewBox="0 0 48 48"><rect x="4" y="7" width="40" height="34" rx="5" fill="#0b0f14" stroke="#8fa3b8" stroke-width="2"/><path d="m11 17 8 7-8 7M23 32h12" stroke="#4dffa0" stroke-width="3.5" fill="none"/></symbol>
+<symbol id="i-file" viewBox="0 0 48 48"><path d="M10 4h20l10 10v30H10z" fill="#eef3fa"/><path d="M30 4v10h10z" fill="#9db4cf"/><path d="M16 22h18M16 29h18M16 36h11" stroke="#3b6ea8" stroke-width="3"/></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="29" rx="4" fill="#eef3fa"/><path d="m5 13 19 15 19-15" fill="none" stroke="#2f7ddc" stroke-width="3.5"/></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><rect x="4" y="6" width="40" height="36" rx="5" fill="#14202e"/><path d="M13 35V24M24 35V13M35 35V19" stroke="#36d6c3" stroke-width="6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#7a5cf0"/><path d="M24 12v13l9 6" stroke="#fff" stroke-width="4" fill="none"/></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="8" fill="#23a86a"/><path d="m14 25 7 7 14-16" stroke="#fff" stroke-width="5" fill="none"/></symbol>
+<symbol id="i-grid" viewBox="0 0 48 48"><rect x="5" y="5" width="38" height="38" rx="8" fill="#e8743b"/><path d="M19 10v28M30 10v28M10 19h28M10 30h28" stroke="#fff" stroke-width="3"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 48 48"><circle cx="31" cy="17" r="10" fill="#ffc83d"/><path d="M13 39a9 9 0 0 1 0-18 12 12 0 0 1 22 3 8 8 0 0 1-1 15z" fill="#dfeaf8"/></symbol>
+<symbol id="i-key" viewBox="0 0 48 48"><circle cx="17" cy="24" r="10" fill="none" stroke="#ffc83d" stroke-width="6"/><path d="M27 24h17m-4 0v10m-8-10v7" stroke="#ffc83d" stroke-width="6" fill="none"/></symbol>
+<symbol id="i-cat" viewBox="0 0 48 48"><path d="M8 20V6l11 8q5-1 10 0l11-8v14q4 5 3 11-3 12-19 12T5 31q-1-6 3-11z" fill="#f29b38"/><circle cx="17" cy="26" r="3" fill="#14202e"/><circle cx="31" cy="26" r="3" fill="#14202e"/></symbol>
+<symbol id="i-logo" viewBox="0 0 48 48"><path d="M24 3 43 14v20L24 45 5 34V14z" fill="#2f8fff"/><path d="M18 35V14h9a7 7 0 0 1 0 14h-9" fill="none" stroke="#fff" stroke-width="4.5"/></symbol>
+</svg>
+<div id="boot">
+  <div id="grub"><p>PritamOS boot menu</p><button type="button" data-boot>PritamOS GNU/Linux</button><button type="button" data-boot>PritamOS (safe mode, no animation)</button><small>Choose an entry, or it starts by itself.</small></div>
+  <pre id="bootLog" hidden></pre>
+  <form id="login" hidden><img src="images/pritam-portrait.jpg" alt=""><strong>pritam</strong><input type="password" value="portfolio" readonly aria-label="Password, already filled in"><button>Log in</button></form>
+</div>
 
-<header class="bar">
-  <a href="#home" class="who">pritam@kalna:~$</a>
-  <nav aria-label="Main"><a href="#about">about</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#journey">journey</a><a href="#contact">contact</a></nav>
-</header>
-
-<main>
-<section id="home" class="hero">
-  <div>
-    <h1 class="glitch" data-text="Pritam Modak">Pritam Modak</h1>
-    <p class="role"><span id="typed">software developer</span><i class="caret" aria-hidden="true"></i></p>
-    <p class="intro">I build websites and apps from Kalna, West Bengal.</p>
-    <div class="win term">
-      <div class="title"><i></i><i></i><i></i><span>bash, try it</span></div>
-      <div id="out" role="log" aria-live="polite"></div>
-      <form id="cli"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help"></form>
-      <div class="chips" id="chips"><button type="button">help</button><button type="button">about</button><button type="button">projects</button><button type="button">cv</button><button type="button">matrix</button><button type="button">hack</button></div>
-    </div>
-  </div>
-  <figure class="portrait" tabindex="0" aria-label="Portrait of Pritam drawn in text characters. Hover or focus to see the photo.">
-    <pre id="ascii" aria-hidden="true"></pre>
-    <img src="images/pritam-portrait.jpg" alt="Pritam Kumar Modak">
-    <figcaption>hover or tap to decrypt</figcaption>
-  </figure>
-</section>
-
-<section id="about" class="reveal">
-  <h2 data-cmd="cat about.json">About me</h2>
-  <div class="win"><div class="title"><i></i><i></i><i></i><span>about.json</span></div>
-<pre class="json">{
-  <b>"name"</b>: <s>"Pritam Kumar Modak"</s>,
-  <b>"born"</b>: <s>"19 January 2006"</s>,
-  <b>"studying"</b>: <s>"Bachelor's degree, Supreme Institute of Management and Technology"</s>,
-  <b>"goal"</b>: <s>"Software developer at Google"</s>,
-  <b>"address"</b>: <s>"Hatkalna, Nibhuji Bazar, Purba Bardhaman, West Bengal 713434"</s>,
-  <b>"projects_completed"</b>: <em data-count="20">20</em>,
-  <b>"offers"</b>: [<s>"Web development"</s>, <s>"AI/ML"</s>, <s>"Web design"</s>, <s>"App development"</s>, <s>"Branding"</s>, <s>"Product strategy"</s>]
-}</pre></div>
-</section>
-
-<section id="projects" class="reveal">
-  <h2 data-cmd="./run projects">Projects</h2>
-  <div class="bench">
-    <article class="win toy wide"><div class="title"><i></i><i></i><i></i><span>todo.sh</span></div>
-      <div class="play"><form id="todoForm"><input id="todoIn" maxlength="40" aria-label="New task" placeholder="new task"><button>add</button></form><ul id="todoList"></ul></div>
-      <a href="https://2006pritam.github.io/to-do-list/" target="_blank" rel="noopener">open To-do list</a></article>
-    <article class="win toy wide"><div class="title"><i></i><i></i><i></i><span>tictactoe.py</span></div>
-      <div class="play"><div id="board" role="group" aria-label="Tic-tac-toe board"></div><p id="tttMsg" aria-live="polite"></p><button type="button" id="tttReset">new game</button></div>
-      <a href="https://2006pritam.github.io/tictocrock/" target="_blank" rel="noopener">open Tic-tac-toe</a></article>
-    <article class="win toy"><div class="title"><i></i><i></i><i></i><span>weather.js</span></div>
-      <div class="play"><pre id="sky" aria-hidden="true"></pre><div class="row" id="skySeg" role="group" aria-label="Sky preview"><button type="button" data-w="sun" aria-pressed="true">sun</button><button type="button" data-w="rain" aria-pressed="false">rain</button><button type="button" data-w="snow" aria-pressed="false">snow</button></div></div>
-      <a href="https://2006pritam.github.io/weather-app/" target="_blank" rel="noopener">open Weather app</a></article>
-    <article class="win toy"><div class="title"><i></i><i></i><i></i><span>passgen.c</span></div>
-      <div class="play"><output id="pw" aria-live="polite">********</output><label>length <b id="lenV">14</b><input type="range" id="len" min="8" max="24" value="14"></label><div class="row"><button type="button" id="gen">generate</button><button type="button" id="copy">copy</button></div></div>
-      <a href="https://2006pritam.github.io/password-genrator/" target="_blank" rel="noopener">open Password generator</a></article>
-    <article class="win toy"><div class="title"><i></i><i></i><i></i><span>cat.exe</span></div>
-      <div class="play"><button type="button" id="cat" aria-label="Pet the cat"></button><p id="purr" aria-live="polite">it is watching you</p></div>
-      <a href="https://2006pritam.github.io/catplay/" target="_blank" rel="noopener">open Cat play</a></article>
-  </div>
-</section>
-
-<section id="skills" class="reveal">
-  <h2 data-cmd="htop">Skills</h2>
-  <div class="win"><div class="title"><i></i><i></i><i></i><span>skill monitor</span></div>
-    <ul class="htop">
-      <li data-v="95">HTML5</li><li data-v="90">React</li><li data-v="90">CSS3</li><li data-v="90">OOP languages</li><li data-v="85">JavaScript / jQuery</li><li data-v="70">WordPress</li>
-    </ul></div>
-</section>
-
-<section id="journey" class="reveal">
-  <h2 data-cmd="git log --graph">Journey</h2>
-  <ol class="log">
-    <li><code>2023–present</code><h3>React and MERN stack developer</h3><p>Alongside my BCA</p></li>
-    <li><code>2023–present</code><h3>WordPress developer</h3><p>Alongside my BCA</p></li>
-    <li><code>2023–present</code><h3>BCA in computer science and engineering</h3><p>Supreme Institute of Management and Technology</p></li>
-    <li><code>2022–2023</code><h3>Higher secondary</h3><p>Kalna Maharaja's High School, classes 11 and 12</p></li>
-    <li><code>2015–2021</code><h3>Secondary education</h3><p>Kalna Maharaja's High School, class 5 to Madhyamik</p></li>
-    <li><code>2009–2014</code><h3>Primary education</h3><p>Kalna Acme Academy, nursery to class 4</p></li>
-  </ol>
-</section>
-
-<section id="contact" class="reveal">
-  <h2 data-cmd="./send_message">Contact</h2>
-  <p class="sub"><a href="mailto:modakpritam06@gmail.com">modakpritam06@gmail.com</a><br><a href="tel:+919064662830">+91 90646 62830</a></p>
-  <form id="feedbackForm" class="win" action="https://script.google.com/macros/s/AKfycbzhqIy7OlK4baaXFmaapi8rqp80E6QEoYLXvEZj4YiHz-fWjahVb7dWOW-sSYwxhSR8bg/exec" method="POST">
-    <div class="title"><i></i><i></i><i></i><span>new message</span></div>
-    <div class="fields">
-      <label>name<input name="name" required autocomplete="name"></label>
-      <label>phone (optional)<input name="your-number" type="tel" autocomplete="tel"></label>
-      <label class="full">email<input name="email" type="email" required autocomplete="email"></label>
-      <label class="full">your question<textarea name="question" rows="3" required></textarea></label>
-      <label class="full">anything else (optional)<textarea name="message" rows="3"></textarea></label>
-      <button type="submit">send message</button>
-      <p id="status" class="full" aria-live="polite"></p>
-    </div>
-  </form>
-</section>
-</main>
-
-<footer>
-  <a href="https://github.com/2006pritam">github</a><a href="https://www.instagram.com/pritam_modak_1/">instagram</a><a href="https://www.facebook.com/profile.php?id=61553992482876">facebook</a><a href="https://drive.google.com/file/d/1gZ4FGckERtmBv0ez085_Krn_V-yYRdHe/view?usp=sharing">cv</a>
-</footer>
+<div id="desktop" inert>
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <header id="panel">
+    <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg><span>Applications</span></button>
+    <div id="tasks"></div>
+    <time id="clock"></time>
+    <button type="button" id="power" aria-label="Restart">⏻</button>
+  </header>
+  <nav id="menu" hidden aria-label="Applications"><button type="button" class="icon" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>About me</span></button><button type="button" class="icon" data-open="projects"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Projects</span></button><button type="button" class="icon" data-open="skills"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Skills</span></button><button type="button" class="icon" data-open="journey"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Journey</span></button><button type="button" class="icon" data-open="contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></button><button type="button" class="icon" data-open="term"><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg><span>Terminal</span></button><a class="icon" href="https://drive.google.com/file/d/1gZ4FGckERtmBv0ez085_Krn_V-yYRdHe/view?usp=sharing" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>Resume.pdf</span></a></nav>
+  <main><h1 class="sr">Pritam Kumar Modak, portfolio</h1><div id="icons"><button type="button" class="icon" data-open="about"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>About me</span></button><button type="button" class="icon" data-open="projects"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Projects</span></button><button type="button" class="icon" data-open="skills"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Skills</span></button><button type="button" class="icon" data-open="journey"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Journey</span></button><button type="button" class="icon" data-open="contact"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span></button><button type="button" class="icon" data-open="term"><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg><span>Terminal</span></button><a class="icon" href="https://drive.google.com/file/d/1gZ4FGckERtmBv0ez085_Krn_V-yYRdHe/view?usp=sharing" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span>Resume.pdf</span></a></div>
+<section class="window" id="w-about" data-icon="folder" data-title="About me" style="--w:720px" role="dialog" aria-label="About me" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>About me</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body about"><img src="images/pritam-portrait.jpg" alt="Pritam Kumar Modak" class="photo">
+<div><h2>Pritam Kumar Modak</h2><p>Software developer and web designer from Kalna, West Bengal. I'm pursuing my Bachelor's degree at Supreme Institute of Management and Technology, and I aim to become a software developer at Google.</p>
+<dl><dt>Born</dt><dd>19 January 2006</dd><dt>Address</dt><dd>Hatkalna, Nibhuji Bazar, Purba Bardhaman, West Bengal 713434</dd><dt>Projects</dt><dd>20 completed</dd><dt>Services</dt><dd>Web development, AI/ML, web design, app development, branding, product strategy</dd></dl></div></div></section><section class="window" id="w-projects" data-icon="folder" data-title="Projects" style="--w:560px" role="dialog" aria-label="Projects" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>Projects</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body "><p class="path">/home/pritam/projects</p><div class="files"><button type="button" class="icon" data-open="todo"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>To-do list</span></button><button type="button" class="icon" data-open="ttt"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Tic-tac-toe</span></button><button type="button" class="icon" data-open="weather"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span>Weather</span></button><button type="button" class="icon" data-open="pass"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Password generator</span></button><button type="button" class="icon" data-open="cat"><svg class="ic" aria-hidden="true"><use href="#i-cat"/></svg><span>Cat play</span></button></div></div></section><section class="window" id="w-skills" data-icon="chart" data-title="Skills" style="--w:460px" role="dialog" aria-label="Skills" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Skills</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body "><ul class="skills"><li><span>HTML5</span><b>95%</b><i style="--v:95%"></i></li><li><span>React</span><b>90%</b><i style="--v:90%"></i></li><li><span>CSS3</span><b>90%</b><i style="--v:90%"></i></li><li><span>OOP languages</span><b>90%</b><i style="--v:90%"></i></li><li><span>JavaScript / jQuery</span><b>85%</b><i style="--v:85%"></i></li><li><span>WordPress</span><b>70%</b><i style="--v:70%"></i></li></ul></div></section><section class="window" id="w-journey" data-icon="clock" data-title="Journey" style="--w:520px" role="dialog" aria-label="Journey" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Journey</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body "><ol class="log"><li><code>2023–present</code><h3>React and MERN stack developer</h3><p>Alongside my BCA</p></li><li><code>2023–present</code><h3>WordPress developer</h3><p>Alongside my BCA</p></li><li><code>2023–present</code><h3>BCA in computer science and engineering</h3><p>Supreme Institute of Management and Technology</p></li><li><code>2022–2023</code><h3>Higher secondary</h3><p>Kalna Maharaja's High School, classes 11 and 12</p></li><li><code>2015–2021</code><h3>Secondary education</h3><p>Kalna Maharaja's High School, class 5 to Madhyamik</p></li><li><code>2009–2014</code><h3>Primary education</h3><p>Kalna Acme Academy, nursery to class 4</p></li></ol></div></section><section class="window" id="w-contact" data-icon="mail" data-title="Contact" style="--w:500px" role="dialog" aria-label="Contact" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Contact</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body "><p class="links"><a href="mailto:modakpritam06@gmail.com">modakpritam06@gmail.com</a><a href="tel:+919064662830">+91 90646 62830</a><a href="https://github.com/2006pritam" target="_blank" rel="noopener">GitHub</a><a href="https://www.instagram.com/pritam_modak_1/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61553992482876" target="_blank" rel="noopener">Facebook</a></p>
+<form id="feedbackForm" action="https://script.google.com/macros/s/AKfycbzhqIy7OlK4baaXFmaapi8rqp80E6QEoYLXvEZj4YiHz-fWjahVb7dWOW-sSYwxhSR8bg/exec" method="POST">
+<label>Name<input name="name" required autocomplete="name"></label><label>Phone (optional)<input name="your-number" type="tel" autocomplete="tel"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Your question<textarea name="question" rows="3" required></textarea></label><label>Anything else (optional)<textarea name="message" rows="2"></textarea></label><button type="submit">Send message</button><p id="status" aria-live="polite"></p></form></div></section><section class="window" id="w-term" data-icon="term" data-title="Terminal" style="--w:620px" role="dialog" aria-label="Terminal" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg><span>Terminal</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body term"><div id="out" role="log" aria-live="polite"></div><form id="cli"><label for="cmd">pritam@kalna:~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help"></form></div></section><section class="window" id="w-todo" data-icon="check" data-title="To-do list" style="--w:380px" role="dialog" aria-label="To-do list" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>To-do list</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body app"><form id="todoForm"><input id="todoIn" maxlength="40" aria-label="New task" placeholder="New task"><button>Add</button></form><ul id="todoList"></ul><a href="https://2006pritam.github.io/to-do-list/" target="_blank" rel="noopener">Open the full to-do list</a></div></section><section class="window" id="w-ttt" data-icon="grid" data-title="Tic-tac-toe" style="--w:340px" role="dialog" aria-label="Tic-tac-toe" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg><span>Tic-tac-toe</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body app"><div id="board" role="group" aria-label="Board"></div><p id="tttMsg" aria-live="polite"></p><button type="button" id="tttReset">New game</button><a href="https://2006pritam.github.io/tictocrock/" target="_blank" rel="noopener">Open the full game</a></div></section><section class="window" id="w-weather" data-icon="cloud" data-title="Weather" style="--w:360px" role="dialog" aria-label="Weather" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span>Weather</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body app"><pre id="sky" aria-hidden="true"></pre><div class="row" id="skySeg"><button type="button" data-w="sun" aria-pressed="true">Sun</button><button type="button" data-w="rain" aria-pressed="false">Rain</button><button type="button" data-w="snow" aria-pressed="false">Snow</button></div><a href="https://2006pritam.github.io/weather-app/" target="_blank" rel="noopener">Open the full weather app</a></div></section><section class="window" id="w-pass" data-icon="key" data-title="Password generator" style="--w:360px" role="dialog" aria-label="Password generator" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Password generator</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body app"><output id="pw" aria-live="polite">press generate</output><label>Length <b id="lenV">14</b><input type="range" id="len" min="8" max="24" value="14"></label><div class="row"><button type="button" id="gen">Generate</button><button type="button" id="copy">Copy</button></div><a href="https://2006pritam.github.io/password-genrator/" target="_blank" rel="noopener">Open the full generator</a></div></section><section class="window" id="w-cat" data-icon="cat" data-title="Cat play" style="--w:320px" role="dialog" aria-label="Cat play" hidden>
+<header class="tb"><svg class="ic" aria-hidden="true"><use href="#i-cat"/></svg><span>Cat play</span><button type="button" data-act="min" aria-label="Minimise">–</button><button type="button" data-act="max" aria-label="Maximise">□</button><button type="button" data-act="close" aria-label="Close">×</button></header>
+<div class="body app"><button type="button" id="cat" aria-label="Pet the cat"></button><p id="purr" aria-live="polite">Tap to pet</p><a href="https://2006pritam.github.io/catplay/" target="_blank" rel="noopener">Open the full cat app</a></div></section>
+  </main>
+</div>
 <script src="js/portfolio.js"></script>
 <script id="messenger-widget-b" src="https://cdn.botpenguin.com/website-bot.js" defer>6804696636f58002e0abe617,680468fbc93ee6ba81f1f04b</script>
 </body>
