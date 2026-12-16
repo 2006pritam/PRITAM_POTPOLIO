@@ -2,97 +2,91 @@
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const rand = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
-$('#year').textContent = new Date().getFullYear();
+const pick = s => s[Math.random() * s.length | 0];
+const noise = '01<>[]{}/\\#$%&*+=';
 
-/* day / night */
-const themeBtn = $('#theme');
-function setTheme(day) {
-  document.documentElement.dataset.theme = day ? 'day' : 'night';
-  themeBtn.textContent = day ? 'Night' : 'Day';
-  themeBtn.setAttribute('aria-label', 'Switch to ' + (day ? 'night' : 'day') + ' colours');
-  themeBtn.removeAttribute('aria-pressed');
-  try { localStorage.setItem('theme', day ? 'light' : 'dark'); } catch {}
-}
-let saved; try { saved = localStorage.getItem('theme'); } catch {}
-setTheme(saved === 'light');
-themeBtn.onclick = () => setTheme(document.documentElement.dataset.theme !== 'day');
-
-/* only animate what is on screen */
-function loop(el, frame) {
-  let on = false, id;
-  const tick = t => { frame(t); if (on) id = requestAnimationFrame(tick); };
-  new IntersectionObserver(([e]) => { cancelAnimationFrame(id); on = e.isIntersecting; if (on) id = requestAnimationFrame(tick); }).observe(el);
-}
-function fit(c) {
-  const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
-  if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
-  const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, w, h);
-  return [x, w, h];
+/* boot sequence */
+const boot = $('#boot');
+const endBoot = () => { boot.classList.add('done'); removeEventListener('keydown', endBoot); };
+if (calm) endBoot(); else {
+  addEventListener('keydown', endBoot); boot.onclick = endBoot;
+  ['booting pritam.os ...', '[ ok ] mounting /home/kalna', '[ ok ] loading projects', '[ ok ] starting web server', '[ ok ] compiling skills', 'access granted.']
+    .forEach((l, i) => setTimeout(() => $('#bootLog').textContent += l + '\n', i * 260));
+  setTimeout(endBoot, 2000);
 }
 
-/* name: letters get heavier near the pointer */
-const h1 = $('#name');
-h1.innerHTML = h1.innerHTML.split(/<br>/).map(w => [...w.trim()].map(c => `<span aria-hidden="true">${c}</span>`).join('')).join('<br>');
-const letters = $$('#name span');
-if (!calm) addEventListener('pointermove', e => letters.forEach(l => {
-  const r = l.getBoundingClientRect(), k = Math.max(0, 1 - Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2) / 220);
-  l.style.fontVariationSettings = `"wght" ${500 + 300 * k}, "wdth" ${78 + 14 * k}`;
-  l.style.color = k > .55 ? 'var(--marigold)' : '';
-}), { passive: true });
+/* matrix rain */
+const rc = $('#rain'), rx = rc.getContext('2d');
+let drops = [];
+function sizeRain() { rc.width = innerWidth; rc.height = innerHeight; drops = Array.from({ length: Math.ceil(innerWidth / 16) }, () => Math.random() * -60); }
+addEventListener('resize', sizeRain); sizeRain();
+function rainStep() {
+  rx.fillStyle = 'rgba(5,8,10,.12)'; rx.fillRect(0, 0, rc.width, rc.height);
+  rx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--hi'); rx.font = '15px monospace';
+  drops.forEach((y, i) => { rx.fillText(pick(noise), i * 16, y * 16); drops[i] = y * 16 > rc.height && Math.random() > .97 ? 0 : y + 1; });
+}
+if (!calm) setInterval(rainStep, 60);
 
-/* 108 temples: 74 outer, 34 inner */
-const tc = $('#temples');
-let spin = 0, vel = 0, drag = null, mouse = { x: -999, y: -999 }, ripple = -1;
-const local = (e, el) => { const r = el.getBoundingClientRect(); return { x: e.clientX - r.x, y: e.clientY - r.y }; };
-const angle = p => Math.atan2(p.y - tc.clientHeight / 2, p.x - tc.clientWidth / 2);
-tc.onpointerdown = e => { drag = angle(local(e, tc)); ripple = 0; tc.setPointerCapture(e.pointerId); };
-tc.onpointermove = e => {
-  mouse = local(e, tc);
-  if (drag === null) return;
-  const a = angle(mouse); vel = Math.atan2(Math.sin(a - drag), Math.cos(a - drag)); spin += vel; drag = a;
+/* portrait in characters: decodes in, then flickers */
+const art = ["                                        ..::....                              ", "                                     .:::--::::::..                           ", "                                   .:::::::..........                         ", "                                 .:::-==++++++++=-....                        ", "                                ...=**#####******+-....                       ", "                                ..=*######*****++++-:...                      ", "                                .:+**######*****+++=-...                      ", "                                .:+****+++***++=-----:..                      ", "                                .:+*==-:::-=+-...:::-:..                      ", "                                 :+*+=+-=++*#+-=----=-:.                      ", "                                +*+####***##%*==+++*+--:                      ", "                                +**#%%####*+*=-=+**++-::                      ", "                                +#**##%%##+==--=***+=--                       ", "                                 ##*####*+++++=-==+==-:                       ", "                                  -+**#*--++++=-:-=-:                         ", "                                   :****+**++=---=--                          ", "                                    ++*******+==---:                          ", "                                    +*+++++++=-----                           ", "                                    +**+===---:::::                           ", "                                   =****++==---::::                           ", "                                  *=****++===------:                          ", "                             =+#%@@*+***++++==------++=-                      ", "                        =+#%@@@@%%%%#+++++++==-=====#*####**+-                ", "                    +*#%@@@@%%%@%%%%%%***+++=======#%*#%%%%%%%%#+             ", "                +#%@@@@@%%%%@@%%%%%%%%%#**++++++++#%*+##%%%%%%%%@%*-          ", "              *%@@@%%@%%%%%%%@%%%%%%%%%#*%+=*****#%*+###%%%%#%%%%%%%*         ", "            =%@@@%%%%%%%%%%%%%%%%%%%%%%%%%%+****%#+*#%##%%%#*##%%#%%##        ", "            @@@%@%%%%%%%%%%%%%%%%%%%%%%%%%#****%%+*%%##%%%%%**##%#%%##+       ", "           #@@@%%%#%%%%%@%%%%%%%%%%%%%%%%%%%%+#%*#%%%%%%%%%%#*##%##%##*       ", "          =@%%@%%%#%%%%%%@%%%%%%%%%%%%%%%%%%%##*#%%%%%%#%%%%%#*##%#%#%#=      ", "          #@%%%%%%#%%%%%@@%%%%%%%%%%%%%%%%%%%+:-+#%%%%%%%%%%%%*####%###*-     ", "          @@%%##%%%%%@@%%%%%%%%%%%%%%%%%%%%%%=---=#%%%%%%%%%%%##**%%#*%*+     ", "         #@%%%##%%%%@%%##%%@%%%%%%%%%%%%%%%%#+---=*%%%%%#*%%%####+#%+*%*+     ", "         %@%%%%#%%%@%#%%%@@%%%%%%@%%%%%%%%%%#*--=+#%%%%%%#%%%####***+%**+     ", "        +@%%%%%#%@@#*%@@@@%%%%%%%%%%%%%%%%%%%###%%%%%%%%%%%%###**+*+#%+*+     ", "        #%%%%%%%%%#+#%%%%%%%%%%%%%%%%%%%%@%%%%+++*%%%%%%%%%%%##*+=+#%**#=     ", "       =@%%%%%%%%#*=*%%%%%%%%%@%%%%%%%%%%%%%%#=--=+#%%%%%%%%%###==+%#*##*     ", "       %@@%%%%%%%##=#%%%%%%%%%@%%%%%@%%%%%@%%%=--==*#%%%%%%%%%#+--+####**=    ", "      +@%%%%%%%%%*#+*%%%%%%%%%@@%%%%%%%%%%@%%%---==#%%%%%%%%###--=+###****    ", "      %%%%%%%%%%%#+*%%%%%%%%%%%%%%%%%@%%%%@%%%*=++*#%%%%%%%%#**--=+#%#*#%#+   ", "     *@%%%%%%%%%%%*+@%%%%%%%%%%%%%%%%@%%%%%%%%%#%%%%%%%%%%%%#**+=-=###%%%#%   ", "    #@%%%%%%%%%%%%#*@%%%%%%%%%%%%%%@%@@%%%%%%%%%%%%%%%%%%%%#*++**==*##%%###   ", "    @%%%%%%%%@@%%%*+@@%%%%%%%%%%%%%@@@%%%%%%%%%%%%%%%%%%%%#*++**#==#%%%%##*   ", "   =%%%%%%%%%%%%%*  @@%%%%%%%%%%%%%@@%@%%%%%%%%%%%%%%%%%#*++*#**%==*%%%%%##   ", "   %%%%%%%%%%##+=   @@@%%%%%%%%%%%%%%@@%%%%%%%%%%%%%%%%****%%#*#@+=+#%%%%#*   ", "   @@@@%%%%%%##     @@@@%%%%%%%%%%%%@@%%%%%%%%%%%%%%%%%#*#%%*+*%@*--=+***+-   ", "  =@@@@@@%%%%#*    =@@@@@%%%%%%%@%%@@%%%%%%%%%%%%%%%%%%%###%**#%@*:::-++++=   ", "  *@@@@@@%%%%%*    *@@%@@@%%%%@@%%@@@%%%%%%%%%%%%%%%%%%%%##%#*#%@+:::=***+=   ", "  +@@@@%%%%%##*    #@@%%@@@%%%%%%@@@@@%%%%%%%%%%%%%%%%%%%#%#%*#%% :::=***+=   ", "   *####*+++-      %@@%@@@%%%%%%%@%%%%%%%%%%%%%%%%%%%%%%%%%%%##%+ .::=***+=.  ", "   +**#***++-      %@@@%%@@@@@@@@@@@@%%%%%%%%%%%%%%%%%%########*   ::=***+=   "];
+const ascii = $('#ascii'), portrait = $('.portrait');
+let shown = calm ? art.length : 0;
+function drawArt() {
+  ascii.textContent = art.map((row, y) => [...row].map(ch => ch === ' ' ? ' ' : y > shown || Math.random() < .008 ? pick(noise) : ch).join('')).join('\n');
+}
+drawArt();
+if (!calm) setTimeout(() => setInterval(() => { if (shown < art.length) shown += 1.5; drawArt(); }, 70), 1800);
+portrait.onclick = () => portrait.classList.toggle('open');
+
+/* typing roles */
+if (!calm) {
+  const roles = ['software developer', 'web designer', 'React developer', 'AI/ML builder'];
+  let r = 0, n = roles[0].length, dir = -1, hold = 30;
+  setInterval(() => {
+    if (hold) return void hold--;
+    n += dir; $('#typed').textContent = roles[r].slice(0, n);
+    if (n === 0) { dir = 1; r = (r + 1) % roles.length; } else if (n === roles[r].length) { dir = -1; hold = 25; }
+  }, 70);
+}
+
+/* command line */
+const out = $('#out'), cmd = $('#cmd');
+function print(text, cls) { const d = document.createElement('div'); d.textContent = text; if (cls) d.className = cls; out.append(d); out.scrollTop = out.scrollHeight; }
+const go = id => () => { document.getElementById(id).scrollIntoView(); return 'opening ' + id + '...'; };
+const commands = {
+  help: () => 'commands:\n  about  projects  skills  journey  contact\n  cv     github    whoami  theme    matrix\n  hack   clear',
+  about: go('about'), projects: go('projects'), skills: go('skills'), journey: go('journey'), contact: go('contact'),
+  cv: () => { open('https://drive.google.com/file/d/1gZ4FGckERtmBv0ez085_Krn_V-yYRdHe/view?usp=sharing', '_blank', 'noopener'); return 'opening CV in a new tab...'; },
+  github: () => { open('https://github.com/2006pritam', '_blank', 'noopener'); return 'opening GitHub...'; },
+  whoami: () => 'Pritam Kumar Modak, software developer from Kalna.',
+  theme: () => { const s = ['green', 'amber', 'cyan'], d = document.documentElement; d.dataset.skin = s[(s.indexOf(d.dataset.skin || 'green') + 1) % 3]; return 'theme: ' + d.dataset.skin; },
+  matrix: () => 'matrix mode ' + (document.body.classList.toggle('matrix') ? 'on' : 'off'),
+  hack: () => { ['scanning...', 'bypassing firewall  [####------]', 'bypassing firewall  [##########]', 'decrypting secrets...', 'secret found: hire Pritam :)'].forEach((l, i) => setTimeout(() => print(l), i * 450)); return 'starting (just for fun)'; },
+  clear: () => { out.textContent = ''; return ''; }
 };
-tc.onpointerup = tc.onpointercancel = () => drag = null;
-tc.onpointerleave = () => mouse = { x: -999, y: -999 };
-loop(tc, () => {
-  const [x, w, h] = fit(tc), cx = w / 2, cy = h / 2;
-  if (drag === null) { spin += vel; vel *= .95; if (!calm) spin += .0009; }
-  if (ripple >= 0 && (ripple += 7) > w) ripple = -1;
-  const cols = [css('--ink'), css('--marigold'), css('--brick')];
-  [[74, .465, 1, cols[0]], [34, .325, -1.6, cols[2]]].forEach(([n, rr, dir, col]) => {
-    for (let i = 0; i < n; i++) {
-      const a = i / n * Math.PI * 2 + spin * dir, r = w * rr, px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r;
-      let k = Math.max(0, 1 - Math.hypot(px - mouse.x, py - mouse.y) / 70);
-      if (ripple >= 0) k = Math.max(k, 1 - Math.abs(r - ripple) / 28);
-      const s = w * (n > 50 ? .0145 : .022) * (1 + k * .9);
-      x.save(); x.translate(px, py); x.rotate(a + Math.PI / 2);
-      x.fillStyle = k > .15 ? cols[1] : col;
-      /* curved chala roof over a square cell with a door */
-      x.beginPath(); x.moveTo(-s, s); x.lineTo(-s, 0); x.quadraticCurveTo(-s * .8, -s * .9, 0, -s * 1.7);
-      x.quadraticCurveTo(s * .8, -s * .9, s, 0); x.lineTo(s, s); x.lineTo(s * .3, s); x.lineTo(s * .3, s * .4);
-      x.quadraticCurveTo(0, 0, -s * .3, s * .4); x.lineTo(-s * .3, s); x.fill();
-      x.restore();
-    }
-  });
-});
-
-/* river of education */
-const river = $('.river'), stops = $$('.river li');
-function flow() {
-  const r = river.getBoundingClientRect(), mark = innerHeight * .7;
-  river.style.setProperty('--p', Math.min(1, Math.max(0, (mark - r.top) / r.height)));
-  stops.forEach(s => s.classList.toggle('lit', s.getBoundingClientRect().top < mark));
+function run(line) {
+  const c = line.trim().toLowerCase(); if (!c) return;
+  print('$ ' + c, 'c');
+  const res = Object.hasOwn(commands, c) ? commands[c]() : c + ': command not found. Type help.';
+  if (res) print(res);
 }
-addEventListener('scroll', flow, { passive: true }); flow();
+$('#cli').onsubmit = e => { e.preventDefault(); run(cmd.value); cmd.value = ''; };
+$$('#chips button').forEach(b => b.onclick = () => run(b.textContent));
+print('Welcome. Type help or tap a button below.');
 
-/* project count */
-const num = $('[data-count]');
-new IntersectionObserver(([e], o) => {
-  if (!e.isIntersecting || calm) return; o.disconnect();
-  let t0; const end = +num.dataset.count;
-  requestAnimationFrame(function step(t) { t0 ??= t; const k = Math.min(1, (t - t0) / 1200); num.textContent = Math.round(end * k); if (k < 1) requestAnimationFrame(step); });
-}).observe(num);
+/* sections print in; skill meters fill */
+document.documentElement.classList.add('js');
+const see = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; see.unobserve(e.target); e.target.classList.add('in');
+  if (e.target.id === 'skills') $$('.htop li').forEach(fill);
+}), { rootMargin: '0px 0px -10% 0px' });
+$$('.reveal').forEach(s => see.observe(s));
+$$('.htop li').forEach(li => li.insertAdjacentHTML('beforeend', '<span class="meter" aria-hidden="true"></span><span class="pct">' + li.dataset.v + '%</span>'));
+function fill(li) {
+  const v = +li.dataset.v, m = li.querySelector('.meter'); let k = calm ? v : 0;
+  const t = setInterval(() => { const on = Math.round(k * .3); m.textContent = '█'.repeat(on) + '░'.repeat(30 - on); if (k >= v) clearInterval(t); k = Math.min(v, k + 3); }, 30);
+}
 
 /* to-do */
 function addTask(text, done) {
@@ -102,7 +96,7 @@ function addTask(text, done) {
   li.querySelector('button').onclick = () => li.remove();
   $('#todoList').prepend(li);
 }
-addTask('Send Pritam a message', false); addTask('Spin the temple rings', false); addTask('Open this portfolio', true);
+addTask('Send Pritam a message', false); addTask('Type help in the terminal', false); addTask('Open this portfolio', true);
 $('#todoForm').onsubmit = e => { e.preventDefault(); const v = $('#todoIn').value.trim(); if (v) addTask(v, false); $('#todoIn').value = ''; };
 
 /* tic-tac-toe */
@@ -113,7 +107,7 @@ const btns = Array.from({ length: 9 }, (_, i) => { const b = document.createElem
 const put = (i, v) => { cells[i] = v; btns[i].textContent = btns[i].dataset.v = v; btns[i].setAttribute('aria-label', `Square ${i + 1} ${v || 'empty'}`); };
 function check() {
   const l = lines.find(l => cells[l[0]] && l.every(i => cells[i] === cells[l[0]]));
-  if (l) { l.forEach(i => btns[i].classList.add('win')); msg.textContent = cells[l[0]] === 'X' ? 'You win.' : 'The computer wins.'; return over = true; }
+  if (l) { l.forEach(i => btns[i].classList.add('win-cell')); msg.textContent = cells[l[0]] === 'X' ? 'You win.' : 'The computer wins.'; return over = true; }
   if (cells.every(Boolean)) { msg.textContent = 'A draw.'; return over = true; }
   return false;
 }
@@ -127,12 +121,37 @@ function turn(i) {
     wait = 0; check();
   }, 350);
 }
-function reset() { clearTimeout(wait); wait = 0; over = false; cells = Array(9).fill(''); btns.forEach((b, i) => { b.classList.remove('win'); put(i, ''); }); msg.textContent = 'You are X. Your move.'; }
+function reset() { clearTimeout(wait); wait = 0; over = false; cells = Array(9).fill(''); btns.forEach((b, i) => { b.classList.remove('win-cell'); put(i, ''); }); msg.textContent = 'You are X. Your move.'; }
 $('#tttReset').onclick = reset; reset();
 
-/* weather sky */
-for (let i = 0; i < 24; i++) { const d = document.createElement('i'); d.style.cssText = `left:${i * 4.3}%;animation-delay:-${(i * 37 % 80) / 100}s`; $('#rain').append(d); }
-$$('.seg button').forEach(b => b.onclick = () => { $('#sky').dataset.w = b.dataset.w; $$('.seg button').forEach(o => o.setAttribute('aria-pressed', o === b)); });
+
+/* weather in characters */
+let weather = 'sun', frame = 0;
+const flakes = Array.from({ length: 34 }, () => ({ x: Math.random() * 26 | 0, y: Math.random() * 8 | 0 }));
+function sky() {
+  const g = Array.from({ length: 8 }, () => Array(26).fill(' '));
+  const stamp = (rows, x, y) => rows.forEach((r, j) => [...r].forEach((c, i) => { if (c !== ' ' && g[y + j]) g[y + j][x + i] = c; }));
+  if (weather === 'sun') stamp(frame % 8 < 4 ? ['  \\ | /', '   .-.', '- (   ) -', '   `-\'', '  / | \\'] : ['    |', ' \\ .-. /', '  (   )', ' / `-\' \\', '    |'], 8, 1);
+  else {
+    flakes.forEach(f => g[3 + (f.y + (weather === 'snow' ? frame >> 1 : frame)) % 5][f.x] = weather === 'rain' ? '/' : '*');
+    stamp(['   .--.', ' .(    ).', '(___.__)__)'], 7, 0);
+  }
+  $('#sky').textContent = g.map(r => r.join('')).join('\n'); frame++;
+}
+sky(); if (!calm) setInterval(sky, 160);
+$$('#skySeg button').forEach(b => b.onclick = () => { weather = b.dataset.w; $$('#skySeg button').forEach(o => o.setAttribute('aria-pressed', o === b)); sky(); });
+
+/* cat whose eyes follow you */
+const cat = $('#cat');
+let eyes = 'o o', happy = 0;
+const drawCat = () => cat.textContent = ` /\\_/\\\n( ${happy ? '^ ^' : eyes} )\n > ${happy ? 'w' : '^'} <`;
+addEventListener('pointermove', e => {
+  const r = cat.getBoundingClientRect(), dx = e.clientX - r.x - r.width / 2;
+  eyes = Math.abs(dx) < 60 ? 'O O' : dx < 0 ? '<o ' : ' o>';
+  eyes = eyes === '<o ' ? '• o' : eyes === ' o>' ? 'o •' : eyes; drawCat();
+}, { passive: true });
+cat.onclick = () => { happy = 1; drawCat(); $('#purr').textContent = 'purrrr...'; setTimeout(() => { happy = 0; drawCat(); }, 1200); };
+drawCat();
 
 /* password */
 let pwd = '', scramble;
@@ -147,57 +166,6 @@ function generate() {
 $('#gen').onclick = generate;
 $('#len').oninput = e => { $('#lenV').textContent = e.target.value; generate(); };
 $('#copy').onclick = async () => { if (!pwd) return; try { await navigator.clipboard.writeText(pwd); $('#copy').textContent = 'Copied'; } catch { $('#copy').textContent = 'Select and copy'; } };
-
-/* cat */
-const cat = $('#cat');
-addEventListener('pointermove', e => {
-  const r = cat.getBoundingClientRect(), dx = e.clientX - r.x - r.width / 2, dy = e.clientY - r.y - r.height / 2, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 120);
-  $('#pupils').setAttribute('transform', `translate(${dx / d * 8 * k} ${dy / d * 7 * k})`);
-}, { passive: true });
-cat.onclick = () => { cat.classList.remove('pet'); void cat.offsetWidth; cat.classList.add('pet'); $('#purr').textContent = 'Purr…'; };
-
-/* skill marbles */
-const mc = $('#marbles');
-const balls = [['HTML5',95],['React',90],['CSS3',90],['OOP',90],['JavaScript',85],['WordPress',70]].map(([n, v], i) => ({ n, v, x: 0, y: 0, vx: (i % 2 ? -1 : 1) * 2, vy: 0, r: 0 }));
-let held = null, hp = null, placed = false;
-mc.onpointerdown = e => { const p = local(e, mc); held = balls.find(b => Math.hypot(b.x - p.x, b.y - p.y) < b.r) || null; hp = p; if (held) mc.setPointerCapture(e.pointerId); };
-mc.onpointermove = e => { if (held) hp = local(e, mc); };
-mc.onpointerup = mc.onpointercancel = () => held = null;
-loop(mc, () => {
-  const [x, w, h] = fit(mc), base = Math.max(46, Math.min(w / 8.4, 74));
-  balls.forEach((b, i) => {
-    b.r = base * Math.pow(b.v / 95, 2);
-    if (!placed) { b.x = w * (i % 3 + .5) / 3; b.y = h * (i < 3 ? .2 : .5); }
-    if (b === held) { b.vx = (hp.x - b.x) * .35; b.vy = (hp.y - b.y) * .35; }
-    else { b.vy += .35; b.vx *= .995; b.vy *= .995; }
-    b.x += b.vx; b.y += b.vy;
-  });
-  placed = true;
-  for (let pass = 0; pass < 3; pass++) {
-    for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
-      const a = balls[i], b = balls[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, o = a.r + b.r - d;
-      if (o <= 0) continue;
-      const nx = dx / d, ny = dy / d;
-      a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2;
-      const s = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
-      if (s < 0) { a.vx += nx * s * .85; a.vy += ny * s * .85; b.vx -= nx * s * .85; b.vy -= ny * s * .85; }
-    }
-    balls.forEach(b => {
-      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * .7; }
-      if (b.x > w - b.r) { b.x = w - b.r; b.vx = -Math.abs(b.vx) * .7; }
-      if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * .7; }
-      if (b.y > h - b.r) { b.y = h - b.r; b.vy = -Math.abs(b.vy) * .5; }
-    });
-  }
-  const cols = [css('--marigold'), css('--river'), css('--brick')];
-  x.textAlign = 'center';
-  balls.forEach((b, i) => {
-    x.fillStyle = cols[i % 3]; x.beginPath(); x.arc(b.x, b.y, b.r, 0, 7); x.fill();
-    x.fillStyle = i % 3 === 2 && document.documentElement.dataset.theme === 'day' ? '#fff' : '#11133a';
-    x.font = `700 ${Math.max(10, b.r * .3)}px "Anek Latin",sans-serif`; x.fillText(b.n, b.x, b.y);
-    x.font = `500 ${Math.max(10, b.r * .27)}px "Anek Latin",sans-serif`; x.fillText(b.v + '%', b.x, b.y + b.r * .38);
-  });
-});
 
 /* contact: same two destinations as before */
 const form = $('#feedbackForm'), status = $('#status');

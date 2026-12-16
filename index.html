@@ -4,134 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pritam Kumar Modak, software developer</title>
-<meta name="description" content="Portfolio of Pritam Kumar Modak, a BCA student and software developer from Kalna, West Bengal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@100..800&family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+<meta name="description" content="Portfolio of Pritam Kumar Modak, a software developer and web designer from Kalna, West Bengal.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/portfolio.css">
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#home">Pritam <span lang="bn">প্রীতম</span></a>
-  <nav aria-label="Main">
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
-  </nav>
-  <button id="theme" type="button" aria-pressed="false">Day</button>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div id="boot" aria-hidden="true"><pre id="bootLog"></pre><p>press any key to skip</p></div>
+
+<header class="bar">
+  <a href="#home" class="who">pritam@kalna:~$</a>
+  <nav aria-label="Main"><a href="#about">about</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#journey">journey</a><a href="#contact">contact</a></nav>
 </header>
 
 <main>
 <section id="home" class="hero">
-  <div class="intro">
-    <h1 id="name" aria-label="Pritam Kumar Modak">Pritam<br>Kumar<br>Modak</h1>
-    <p class="lead">A software developer and web designer from Kalna, West Bengal.</p>
-    <p class="actions">
-      <a class="btn solid" href="#projects">Play with my projects</a>
-      <a class="btn" href="https://drive.google.com/file/d/1gZ4FGckERtmBv0ez085_Krn_V-yYRdHe/view?usp=sharing" target="_blank" rel="noopener">View my CV</a>
-    </p>
+  <div>
+    <h1 class="glitch" data-text="Pritam Modak">Pritam Modak</h1>
+    <p class="role"><span id="typed">software developer</span><i class="caret" aria-hidden="true"></i></p>
+    <p class="intro">I build websites and apps from Kalna, West Bengal.</p>
+    <div class="win term">
+      <div class="title"><i></i><i></i><i></i><span>bash, try it</span></div>
+      <div id="out" role="log" aria-live="polite"></div>
+      <form id="cli"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type help"></form>
+      <div class="chips" id="chips"><button type="button">help</button><button type="button">about</button><button type="button">projects</button><button type="button">cv</button><button type="button">matrix</button><button type="button">hack</button></div>
+    </div>
   </div>
-  <figure class="mandala">
-    <canvas id="temples" role="img" aria-label="Two rings of 108 temples around a portrait of Pritam. Drag to spin."></canvas>
-    <img src="images/pritam-face.png" alt="Pritam Kumar Modak">
-    <figcaption>Drag to spin. Kalna's 108 Shiva temples stand in two rings like these, 74 outside and 34 inside.</figcaption>
+  <figure class="portrait" tabindex="0" aria-label="Portrait of Pritam drawn in text characters. Hover or focus to see the photo.">
+    <pre id="ascii" aria-hidden="true"></pre>
+    <img src="images/pritam-portrait.jpg" alt="Pritam Kumar Modak">
+    <figcaption>hover or tap to decrypt</figcaption>
   </figure>
 </section>
 
-<section id="about" class="about">
-  <div class="arch"><img src="images/pritam-portrait.jpg" alt="Pritam standing in a garden in Kalna" loading="lazy"></div>
-  <div>
-    <h2>About me</h2>
-    <p class="big-p">I'm pursuing my Bachelor's degree in computer applications at Supreme Institute of Management and Technology, and I aim to become a software developer at Google.</p>
-    <dl>
-      <div><dt>Name</dt><dd>Pritam Kumar Modak</dd></div>
-      <div><dt>Date of birth</dt><dd>19 January 2006</dd></div>
-      <div><dt>Address</dt><dd>Hatkalna, Nibhuji Bazar, Purba Bardhaman, West Bengal 713434</dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:modakpritam06@gmail.com">modakpritam06@gmail.com</a></dd></div>
-      <div><dt>Phone</dt><dd><a href="tel:+919064662830">+91 90646 62830</a></dd></div>
-    </dl>
-    <p class="count"><strong data-count="20">20</strong> projects completed</p>
-  </div>
+<section id="about" class="reveal">
+  <h2 data-cmd="cat about.json">About me</h2>
+  <div class="win"><div class="title"><i></i><i></i><i></i><span>about.json</span></div>
+<pre class="json">{
+  <b>"name"</b>: <s>"Pritam Kumar Modak"</s>,
+  <b>"born"</b>: <s>"19 January 2006"</s>,
+  <b>"studying"</b>: <s>"Bachelor's degree, Supreme Institute of Management and Technology"</s>,
+  <b>"goal"</b>: <s>"Software developer at Google"</s>,
+  <b>"address"</b>: <s>"Hatkalna, Nibhuji Bazar, Purba Bardhaman, West Bengal 713434"</s>,
+  <b>"projects_completed"</b>: <em data-count="20">20</em>,
+  <b>"offers"</b>: [<s>"Web development"</s>, <s>"AI/ML"</s>, <s>"Web design"</s>, <s>"App development"</s>, <s>"Branding"</s>, <s>"Product strategy"</s>]
+}</pre></div>
 </section>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <p class="sub">Each panel is a small working taste. Try it here, then open the full project.</p>
+<section id="projects" class="reveal">
+  <h2 data-cmd="./run projects">Projects</h2>
   <div class="bench">
-    <article class="toy todo">
-      <div class="play">
-        <form id="todoForm"><input id="todoIn" maxlength="40" aria-label="New task" placeholder="Add a task"><button>Add</button></form>
-        <ul id="todoList"></ul>
-      </div>
-      <h3>To-do list</h3><a href="https://2006pritam.github.io/to-do-list/" target="_blank" rel="noopener">Open the to-do list</a>
-    </article>
-    <article class="toy ttt">
-      <div class="play"><div id="board" role="group" aria-label="Tic-tac-toe board"></div><p id="tttMsg" aria-live="polite">You are X. Your move.</p><button type="button" id="tttReset">New game</button></div>
-      <h3>Tic-tac-toe</h3><a href="https://2006pritam.github.io/tictocrock/" target="_blank" rel="noopener">Open tic-tac-toe</a>
-    </article>
-    <article class="toy weather">
-      <div class="play"><div id="sky" data-w="sun" aria-hidden="true"><i class="orb"></i><i class="cloud"></i><div id="rain"></div></div>
-        <div class="seg" role="group" aria-label="Sky preview"><button type="button" data-w="sun" aria-pressed="true">Sunny</button><button type="button" data-w="rain" aria-pressed="false">Rain</button><button type="button" data-w="night" aria-pressed="false">Night</button></div></div>
-      <h3>Weather app</h3><a href="https://2006pritam.github.io/weather-app/" target="_blank" rel="noopener">Check the live weather app</a>
-    </article>
-    <article class="toy pass">
-      <div class="play"><output id="pw" aria-live="polite">press generate</output>
-        <label>Length <b id="lenV">14</b><input type="range" id="len" min="8" max="24" value="14"></label>
-        <div class="row"><button type="button" id="gen">Generate</button><button type="button" id="copy">Copy</button></div></div>
-      <h3>Password generator</h3><a href="https://2006pritam.github.io/password-genrator/" target="_blank" rel="noopener">Open the password generator</a>
-    </article>
-    <article class="toy cat">
-      <div class="play"><button type="button" id="cat" aria-label="Pet the cat">
-        <svg viewBox="0 0 200 160"><path d="M40 70 46 14 84 42Q100 38 116 42L154 14 160 70Q176 92 166 118Q150 154 100 154T34 118Q24 92 40 70Z" fill="var(--marigold)"/><g fill="#fff"><ellipse cx="72" cy="88" rx="17" ry="19"/><ellipse cx="128" cy="88" rx="17" ry="19"/></g><g id="pupils" fill="#1b1e4b"><ellipse cx="72" cy="88" rx="7" ry="11"/><ellipse cx="128" cy="88" rx="7" ry="11"/></g><path d="m93 112h14l-7 8zM100 120q-8 10-16 3m16-3q8 10 16 3" stroke="#1b1e4b" stroke-width="3" fill="#c8462c"/><path d="M62 118 14 110m48 18-46 8m122-18 48-8m-48 18 46 8" stroke="var(--ink)" stroke-width="2"/></svg></button><p id="purr" aria-live="polite">Move around. Tap to pet.</p></div>
-      <h3>Cat play</h3><a href="https://2006pritam.github.io/catplay/" target="_blank" rel="noopener">Open cat play</a>
-    </article>
+    <article class="win toy wide"><div class="title"><i></i><i></i><i></i><span>todo.sh</span></div>
+      <div class="play"><form id="todoForm"><input id="todoIn" maxlength="40" aria-label="New task" placeholder="new task"><button>add</button></form><ul id="todoList"></ul></div>
+      <a href="https://2006pritam.github.io/to-do-list/" target="_blank" rel="noopener">open To-do list</a></article>
+    <article class="win toy wide"><div class="title"><i></i><i></i><i></i><span>tictactoe.py</span></div>
+      <div class="play"><div id="board" role="group" aria-label="Tic-tac-toe board"></div><p id="tttMsg" aria-live="polite"></p><button type="button" id="tttReset">new game</button></div>
+      <a href="https://2006pritam.github.io/tictocrock/" target="_blank" rel="noopener">open Tic-tac-toe</a></article>
+    <article class="win toy"><div class="title"><i></i><i></i><i></i><span>weather.js</span></div>
+      <div class="play"><pre id="sky" aria-hidden="true"></pre><div class="row" id="skySeg" role="group" aria-label="Sky preview"><button type="button" data-w="sun" aria-pressed="true">sun</button><button type="button" data-w="rain" aria-pressed="false">rain</button><button type="button" data-w="snow" aria-pressed="false">snow</button></div></div>
+      <a href="https://2006pritam.github.io/weather-app/" target="_blank" rel="noopener">open Weather app</a></article>
+    <article class="win toy"><div class="title"><i></i><i></i><i></i><span>passgen.c</span></div>
+      <div class="play"><output id="pw" aria-live="polite">********</output><label>length <b id="lenV">14</b><input type="range" id="len" min="8" max="24" value="14"></label><div class="row"><button type="button" id="gen">generate</button><button type="button" id="copy">copy</button></div></div>
+      <a href="https://2006pritam.github.io/password-genrator/" target="_blank" rel="noopener">open Password generator</a></article>
+    <article class="win toy"><div class="title"><i></i><i></i><i></i><span>cat.exe</span></div>
+      <div class="play"><button type="button" id="cat" aria-label="Pet the cat"></button><p id="purr" aria-live="polite">it is watching you</p></div>
+      <a href="https://2006pritam.github.io/catplay/" target="_blank" rel="noopener">open Cat play</a></article>
   </div>
 </section>
 
-<section id="services">
-  <h2>What I can do for you</h2>
-  <ul class="services">
-    <li>Web development</li><li>AI and ML</li><li>Web design</li><li>App development</li><li>Branding</li><li>Product strategy</li>
-  </ul>
+<section id="skills" class="reveal">
+  <h2 data-cmd="htop">Skills</h2>
+  <div class="win"><div class="title"><i></i><i></i><i></i><span>skill monitor</span></div>
+    <ul class="htop">
+      <li data-v="95">HTML5</li><li data-v="90">React</li><li data-v="90">CSS3</li><li data-v="90">OOP languages</li><li data-v="85">JavaScript / jQuery</li><li data-v="70">WordPress</li>
+    </ul></div>
 </section>
 
-<section id="skills">
-  <h2>Skills</h2>
-  <p class="sub">Bigger marble, stronger skill. Grab one and throw it.</p>
-  <canvas id="marbles" aria-hidden="true"></canvas>
-  <ul class="skill-list">
-    <li>HTML5 <b>95%</b></li><li>React <b>90%</b></li><li>CSS3 <b>90%</b></li><li>OOP languages <b>90%</b></li><li>JavaScript and jQuery <b>85%</b></li><li>WordPress <b>70%</b></li>
-  </ul>
-</section>
-
-<section id="journey">
-  <h2>Journey so far</h2>
-  <ol class="river">
-    <li><time>2009–2014</time><h3>Primary education</h3><p>Kalna Acme Academy, nursery to class 4</p></li>
-    <li><time>2015–2021</time><h3>Secondary education</h3><p>Kalna Maharaja's High School, class 5 to Madhyamik</p></li>
-    <li><time>2022–2023</time><h3>Higher secondary</h3><p>Kalna Maharaja's High School, classes 11 and 12</p></li>
-    <li><time>2023–present</time><h3>BCA in computer science and engineering</h3><p>Supreme Institute of Management and Technology</p></li>
-    <li><time>2023–present</time><h3>WordPress developer</h3><p>Alongside my BCA</p></li>
-    <li><time>2023–present</time><h3>React and MERN stack developer</h3><p>Alongside my BCA</p></li>
+<section id="journey" class="reveal">
+  <h2 data-cmd="git log --graph">Journey</h2>
+  <ol class="log">
+    <li><code>2023–present</code><h3>React and MERN stack developer</h3><p>Alongside my BCA</p></li>
+    <li><code>2023–present</code><h3>WordPress developer</h3><p>Alongside my BCA</p></li>
+    <li><code>2023–present</code><h3>BCA in computer science and engineering</h3><p>Supreme Institute of Management and Technology</p></li>
+    <li><code>2022–2023</code><h3>Higher secondary</h3><p>Kalna Maharaja's High School, classes 11 and 12</p></li>
+    <li><code>2015–2021</code><h3>Secondary education</h3><p>Kalna Maharaja's High School, class 5 to Madhyamik</p></li>
+    <li><code>2009–2014</code><h3>Primary education</h3><p>Kalna Acme Academy, nursery to class 4</p></li>
   </ol>
 </section>
 
-<section id="contact">
-  <h2>Say hello</h2>
-  <p class="sub">Email <a href="mailto:modakpritam06@gmail.com">modakpritam06@gmail.com</a>, call <a href="tel:+919064662830">+91 90646 62830</a>, or write below.</p>
-  <form id="feedbackForm" action="https://script.google.com/macros/s/AKfycbzhqIy7OlK4baaXFmaapi8rqp80E6QEoYLXvEZj4YiHz-fWjahVb7dWOW-sSYwxhSR8bg/exec" method="POST">
-    <label>Name<input name="name" required autocomplete="name"></label>
-    <label>Phone number (optional)<input name="your-number" type="tel" autocomplete="tel"></label>
-    <label class="wide">Email<input name="email" type="email" required autocomplete="email"></label>
-    <label class="wide">Your question<textarea name="question" rows="3" required></textarea></label>
-    <label class="wide">Anything else (optional)<textarea name="message" rows="4"></textarea></label>
-    <button class="btn solid" type="submit">Send message</button>
-    <p id="status" aria-live="polite"></p>
+<section id="contact" class="reveal">
+  <h2 data-cmd="./send_message">Contact</h2>
+  <p class="sub"><a href="mailto:modakpritam06@gmail.com">modakpritam06@gmail.com</a><br><a href="tel:+919064662830">+91 90646 62830</a></p>
+  <form id="feedbackForm" class="win" action="https://script.google.com/macros/s/AKfycbzhqIy7OlK4baaXFmaapi8rqp80E6QEoYLXvEZj4YiHz-fWjahVb7dWOW-sSYwxhSR8bg/exec" method="POST">
+    <div class="title"><i></i><i></i><i></i><span>new message</span></div>
+    <div class="fields">
+      <label>name<input name="name" required autocomplete="name"></label>
+      <label>phone (optional)<input name="your-number" type="tel" autocomplete="tel"></label>
+      <label class="full">email<input name="email" type="email" required autocomplete="email"></label>
+      <label class="full">your question<textarea name="question" rows="3" required></textarea></label>
+      <label class="full">anything else (optional)<textarea name="message" rows="3"></textarea></label>
+      <button type="submit">send message</button>
+      <p id="status" class="full" aria-live="polite"></p>
+    </div>
   </form>
 </section>
 </main>
 
 <footer>
-  <p><a href="https://github.com/2006pritam">GitHub</a> <a href="https://www.instagram.com/pritam_modak_1/">Instagram</a> <a href="https://www.facebook.com/profile.php?id=61553992482876">Facebook</a></p>
-  <p>© <span id="year">2026</span> Pritam Kumar Modak</p>
+  <a href="https://github.com/2006pritam">github</a><a href="https://www.instagram.com/pritam_modak_1/">instagram</a><a href="https://www.facebook.com/profile.php?id=61553992482876">facebook</a><a href="https://drive.google.com/file/d/1gZ4FGckERtmBv0ez085_Krn_V-yYRdHe/view?usp=sharing">cv</a>
 </footer>
 <script src="js/portfolio.js"></script>
 <script id="messenger-widget-b" src="https://cdn.botpenguin.com/website-bot.js" defer>6804696636f58002e0abe617,680468fbc93ee6ba81f1f04b</script>
